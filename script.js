@@ -1,7 +1,7 @@
 let users = JSON.parse(localStorage.getItem("users")) || [];
 let editIndex = null;
 
-/* REGISTER */
+
 function register() {
     let name = document.getElementById("name").value;
     let email = document.getElementById("email").value;
@@ -18,7 +18,7 @@ function register() {
     alert("Registered!");
 }
 
-/* LOGIN */
+
 function login() {
     let email = document.getElementById("email").value;
     let password = document.getElementById("password").value;
@@ -38,7 +38,7 @@ function login() {
     showUsers();
 }
 
-/* SWITCH PAGE (حركة انتقال احترافية) */
+
 function switchPage(pageId) {
     document.querySelectorAll(".page").forEach(p => {
         p.classList.remove("active");
@@ -47,7 +47,7 @@ function switchPage(pageId) {
     document.getElementById(pageId).classList.add("active");
 }
 
-/* SHOW USERS */
+
 function showUsers() {
     render(users);
     updateStats();
@@ -70,7 +70,7 @@ function render(data) {
     });
 }
 
-/* SEARCH */
+
 function searchUsers() {
     let v = document.getElementById("search").value.toLowerCase();
 
@@ -82,14 +82,14 @@ function searchUsers() {
     render(filtered);
 }
 
-/* DELETE */
+
 function deleteUser(i) {
     users.splice(i, 1);
     localStorage.setItem("users", JSON.stringify(users));
     showUsers();
 }
 
-/* EDIT */
+
 function editUser(i) {
     editIndex = i;
 
@@ -117,18 +117,18 @@ function closeModal() {
     document.getElementById("modal").classList.add("hidden");
 }
 
-/* STATS */
+
 function updateStats() {
     document.getElementById("stats").innerText =
         "👥 Total Users: " + users.length;
 }
 
-/* THEME */
+
 function toggleTheme() {
     document.body.classList.toggle("light");
 }
 
-/* LOGOUT */
+
 function logout() {
     switchPage("auth");
 }
